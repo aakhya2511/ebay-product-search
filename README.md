@@ -112,6 +112,20 @@ ebay-search/
 **Response normalization**: The raw eBay API response is transformed into a clean, minimal JSON shape. The frontend never sees the full eBay payload—only the fields it needs.
 
 
+## Tradeoffs
+
+- I used Next.js API routes instead of a separate backend service to keep the solution simple and fast to deliver.
+- I used in-memory token caching because it is sufficient for a take-home assignment, though a shared cache would be better for multi-instance deployments.
+- I focused on core search, normalization, and error handling first before adding tests or deployment.
+
+## What I'd Improve With More Time
+
+- Add backend unit/integration tests for the search route and normalization logic
+- Add stronger validation for filter inputs
+- Add a deployed live demo
+- Improve accessibility and mobile polish
+
+
 ## Environment Notes
 
 - **Sandbox**: Uses `api.sandbox.ebay.com`. Sandbox data may be limited or return test data. Set `EBAY_ENVIRONMENT=sandbox` in `.env.local`.
